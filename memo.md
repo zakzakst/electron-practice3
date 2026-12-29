@@ -2,6 +2,11 @@
 
 - lintの対象にshadcn関連のファイルを含めない
 
+## ドキュメント
+
+- https://lucide.dev/icons/
+- https://ui.shadcn.com/docs/components
+
 ## 参考
 
 - https://zenn.dev/rasshii/books/learning-react-2026/viewer/21-react-router
