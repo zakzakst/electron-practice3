@@ -23,5 +23,9 @@
     },
     "editor.formatOnSave": true,
     "editor.defaultFormatter": "esbenp.prettier-vscode",
+    // TODO: 調べる。下記上手く動かない
+    // "editor.codeActionsOnSave": {
+    //   "source.fixAll.oxc": "always",
+    // },
   },
 }
