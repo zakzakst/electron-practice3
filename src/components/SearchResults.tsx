@@ -1,4 +1,6 @@
 import type { LauncherItem } from '../types/launcher';
+import { cn } from '@/lib/utils';
+import { AppWindow, Folder, File, Command } from 'lucide-react';
 
 type SearchResultsProps = {
   items: LauncherItem[];
@@ -12,38 +14,39 @@ export const SearchResults = ({
   onSelect,
 }: SearchResultsProps) => {
   if (items.length === 0) {
-    return (
-      <div className="search-results__empty">該当する項目がありません</div>
-    );
+    return <div>該当する項目がありません</div>;
   }
 
   return (
-    <div className="search-results">
+    <div className="border">
       {items.map((item, index) => (
-        <button
+        <div
+          role="button"
           key={item.id}
-          className={`search-result ${
-            index === selectedIndex ? 'is-selected' : ''
-          }`}
+          className={cn(
+            'grid grid-cols-[24px_1fr_24px] gap-1 items-center p-2',
+            {
+              'is-selected': index === selectedIndex,
+            },
+          )}
           onClick={() => onSelect(item)}
         >
-          <div className="search-result__icon">
-            {item.type === 'application' && '🖥️'}
-            {item.type === 'folder' && '📁'}
-            {item.type === 'file' && '📄'}
-            {item.type === 'command' && '⚙️'}
+          <div>
+            {item.type === 'application' && <AppWindow className="w-5 h-5" />}
+            {item.type === 'folder' && <Folder className="w-5 h-5" />}
+            {item.type === 'file' && <File className="w-5 h-5" />}
+            {item.type === 'command' && <Command className="w-5 h-5" />}
           </div>
 
-          <div className="search-result__content">
-            <div className="search-result__title">{item.title}</div>
-
-            <div className="search-result__description">{item.description}</div>
+          <div>
+            <div className="font-bold">{item.title}</div>
+            <div className="text-sm">{item.description}</div>
           </div>
 
-          {index === selectedIndex && (
-            <span className="search-result__enter">↵</span>
-          )}
-        </button>
+          <div>
+            {index === selectedIndex && <div className="text-center">↵</div>}
+          </div>
+        </div>
       ))}
     </div>
   );

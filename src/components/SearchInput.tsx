@@ -9,7 +9,7 @@ type SearchInputProps = {
 export const SearchInput = ({ value, onChange }: SearchInputProps) => {
   return (
     <div>
-      <h3 className="text-l font-bold flex items-center gap-1">
+      <h3 className="text-lg font-bold flex items-center gap-1">
         <Search className="w-4 h-4" />
         検索
       </h3>
