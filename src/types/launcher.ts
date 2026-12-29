@@ -1,4 +1,4 @@
-export type LauncherItemType = "application" | 'folder' | 'file' | 'command';
+export type LauncherItemType = 'application' | 'folder' | 'file' | 'command';
 
 export type LauncherItem = {
   id: string;
