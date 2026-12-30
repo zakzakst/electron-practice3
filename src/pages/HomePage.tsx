@@ -25,6 +25,49 @@ export const HomePage = () => {
     });
   }, [query]);
 
+  useEffect(() => {
+    setSelectedIndex(0);
+  }, [query]);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'ArrowDown') {
+        event.preventDefault();
+        setSelectedIndex((current) =>
+          Math.min(current + 1, filteredItems.length - 1),
+        );
+      }
+
+      if (event.key === 'ArrowUp') {
+        event.preventDefault();
+        setSelectedIndex((current) => Math.max(current - 1, 0));
+      }
+
+      if (event.key === 'Enter') {
+        const item = filteredItems[selectedIndex];
+        if (item) {
+          setSelectedItem(item);
+        }
+      }
+
+      if (event.key === 'Escape') {
+        setQuery('');
+        setSelectedItem(null);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [filteredItems, selectedIndex]);
+
+  const handleSelect = (item: LauncherItem) => {
+    setSelectedIndex(filteredItems.indexOf(item));
+    setSelectedItem(item);
+  };
+
   return (
     <>
       <div>
@@ -33,10 +76,12 @@ export const HomePage = () => {
       <div className="mt-6">
         <SearchResults
           items={filteredItems}
-          selectedIndex={0}
-          onSelect={() => {}}
+          selectedIndex={selectedIndex}
+          onSelect={handleSelect}
         />
       </div>
+
+      {selectedItem && <div className="mt-6">選択中：{selectedItem.title}</div>}
     </>
   );
 };

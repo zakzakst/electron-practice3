@@ -26,7 +26,7 @@ export const SearchResults = ({
           className={cn(
             'grid grid-cols-[24px_1fr_24px] gap-1 items-center p-2 nth-[n+2]:border-t',
             {
-              'is-selected': index === selectedIndex,
+              'bg-amber-200': index === selectedIndex,
             },
           )}
           onClick={() => onSelect(item)}
