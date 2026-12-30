@@ -63,9 +63,17 @@ export const HomePage = () => {
     };
   }, [filteredItems, selectedIndex]);
 
-  const handleSelect = (item: LauncherItem) => {
+  const handleSelect = async (item: LauncherItem) => {
     setSelectedIndex(filteredItems.indexOf(item));
     setSelectedItem(item);
+
+    if (!item.actionId) {
+      return;
+    }
+
+    const result = await window.ipc.runLauncherAction(item.actionId);
+
+    console.log(result);
   };
 
   return (
